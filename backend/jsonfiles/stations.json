@@ -1,0 +1,57 @@
+[
+  {
+    "id": "st_001",
+    "name": "STEP de Baraki",
+    "commune": "1614",
+    "lat": 36.69194,
+    "lng": 3.1,
+    "phone": null,
+    "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 147000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_002",
+    "name": "Station d'Épuration de Beni Messous",
+    "commune": "1632",
+    "lat": 36.78311,
+    "lng": 2.89812,
+    "phone": null,
+    "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 50400 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_003",
+    "name": "STEP de Reghaïa",
+    "commune": "1643",
+    "lat": 36.7359,
+    "lng": 3.3402,
+    "phone": null,
+    "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 80000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_004",
+    "name": "STEP d'Oued Tlélat",
+    "commune": "3111",
+    "lat": 35.55,
+    "lng": -0.45,
+    "phone": null,
+    "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 5000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_005",
+    "name": "Station d'épuration d'Oued Ghir",
+    "commune": "0651",
+    "lat": 36.71861,
+    "lng": 4.93889,
+    "phone": null,
+    "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 3000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  }
+]
