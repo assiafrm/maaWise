@@ -41,8 +41,8 @@
             <section class="join" id="join">
                 <h1> Join As: </h1>
                 <div>
-                    <button class="joinUs" id="joinUsBtn">Sign In</button>
-                    <button class="joinUs" id="joinUsBtn">Log In</button>
+                    <button class="joinUs" data-go="register">Sign In</button>
+                    <button class="joinUs" data-go="login">Log In</button>
                 </div>
             </section>
             
@@ -61,6 +61,16 @@
                     <input type="password" id="loginPass" required>
                     <span class="msg">Password is required.</span>
                 </div>
+                <div class="field">
+    <label for="loginRole">Your Role :</label>
+    <select id="loginRole" required>
+        <option value="">Select…</option>
+        <option value="citizen">Citizen</option>
+        <option value="bulk">Bulk Water Consumer</option>
+        <option value="distributor">Water Distributor</option>
+    </select>
+    <span class="msg">Please choose your role.</span>
+</div>
             </form>
             <div class="actions"><button type="submit" form="loginForm" class="btnMain">Log in</button></div>
             <p class="switch">No account yet? <a href="#register">Create one</a></p>
@@ -106,58 +116,23 @@
                     <span class="msg">Address is required.</span>
                 </div>
                 <div class="field">
-                    <label for="choice"> Your role :</label>
-                    <select id="choice" required>
-                        <option>Citizen</option>
-                        <option>Bulk Water Consumer</option>
-                    </select>
-                </div>
+    <label for="regRole">Your Role :</label>
+    <select id="regRole" required>
+        <option value="">Select…</option>
+        <option value="citizen">Citizen</option>
+        <option value="bulk">Bulk Water Consumer</option>
+    </select>
+    <span class="msg">Please choose your role.</span>
+</div>
             </form>
             <div class="actions"><button type="submit" form="registerForm" class="btnMain">Create</button></div>
             <p class="switch">Already registered? <a href="#login">Log in</a></p>
             <p class="toast" id="registerToast"></p>
         </section>
 
-        <section class="page" id="bulk">
-            <h1 class="pageTitle">Type of water needed</h1>
-            <form class="formCard small" id="bulkForm" novalidate>
-                <div class="field">
-                    <label for="usage">Type of water usage:</label>
-                    <select id="usage" required>
-                        <option value="">Select…</option>
-                        <option>Irrigation</option>
-                        <option>Industrial process</option>
-                        <option>Cooling</option>
-                        <option>Cleaning</option>
-                    </select>
-                    <span class="msg">Please choose a usage.</span>
-                </div>
-                <div class="field">
-                    <label for="activity">Type of activity:</label>
-                    <select id="activity" required>
-                        <option value="">Select…</option>
-                        <option>Farming</option>
-                        <option>Business</option>
-                        <option>Factory</option>
-                        <option>Other</option>
-                    </select>
-                    <span class="msg">Please choose an activity.</span>
-                </div>
-                <div class="field">
-                    <label for="amount">Amount needed:</label>
-                    <input type="number" id="amount" min="1" placeholder="m³ / day" required>
-                    <span class="msg">Enter a valid amount.</span>
-                </div>
-            </form>
-            <div class="actions"><button type="submit" form="bulkForm" class="btnMain">Find plant</button></div>
-            <p class="toast" id="bulkToast"></p>
-        </section>
-
-        <section class="citizen" id="citizen">
-            
-        </section>
-
-        <script src="script.js"></script>
+        
+        <script src="auth.js"></script>
+<script src="script.js"></script>
     </body>
     <footer class="footer" id="footer">
         <div class="foot">

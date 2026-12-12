@@ -1,7 +1,6 @@
-
 const landing = document.getElementById('landing');
 const pages = document.querySelectorAll('.page');
-const pageIds = ['login', 'register', 'bulk'];
+const pageIds = ['login', 'register'];
 
 function route() {
     const id = location.hash.slice(1);
@@ -21,31 +20,17 @@ function route() {
 window.addEventListener('hashchange', route);
 route();
 
+const joinUsBtn = document.getElementById('joinUsBtn');
+if (joinUsBtn) joinUsBtn.addEventListener('click', () => { location.hash = '#login'; });
 
-document.getElementById('joinUsBtn').addEventListener('click', () => {
-    location.hash = '#login';
+document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => { location.hash = '#' + btn.dataset.go; });
 });
-
-document.getElementById('buttonJoin').addEventListener('click', () => {
-    location.hash = '#join';
-});
-
-
-document.querySelectorAll('.choice').forEach(item => {
-    item.addEventListener('click', () => {
-        document.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
-        item.classList.add('selected');
-        setTimeout(() => { location.hash = '#' + item.dataset.target; }, 250);
-    });
-});
-
 
 function validate(form) {
     let ok = true;
-
     form.querySelectorAll('input, select').forEach(input => {
         const field = input.closest('.field');
-
         if (input.value.trim() === '' || !input.checkValidity()) {
             field.classList.add('error');
             ok = false;
@@ -53,17 +38,19 @@ function validate(form) {
             field.classList.remove('error');
         }
     });
-
     return ok;
 }
 
 document.querySelectorAll('form input, form select').forEach(input => {
-    input.addEventListener('input', () => input.closest('.field').classList.remove('error'));
+    const clear = () => input.closest('.field').classList.remove('error');
+    input.addEventListener('input', clear);
+    input.addEventListener('change', clear);   // needed for <select>
 });
 
 function handleForm(formId, toastId, onSuccess) {
     const form = document.getElementById(formId);
     const toast = document.getElementById(toastId);
+    if (!form || !toast) return;
     form.addEventListener('submit', e => {
         e.preventDefault();
         if (!validate(form)) { toast.textContent = ''; return; }
@@ -71,22 +58,26 @@ function handleForm(formId, toastId, onSuccess) {
     });
 }
 
-
 handleForm('loginForm', 'loginToast', (form, toast) => {
-    
+    const role = document.getElementById('loginRole').value;
     toast.textContent = 'Welcome back!';
+    setTimeout(() => goToRolePage(role), 800);
 });
 
 handleForm('registerForm', 'registerToast', (form, toast) => {
-    
-    toast.textContent = 'Account created. You can now log in.';
-    setTimeout(() => {
-        form.reset();
-        toast.textContent = '';
-        location.hash = '#login';
-    }, 1200);
-});
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const role = document.getElementById('regRole').value;
 
-handleForm('bulkForm', 'bulkToast', (form, toast) => {
-    toast.textContent = 'Searching for the nearest treatment plant…';
+    saveSession({
+        firstName: firstName,
+        lastName: lastName,
+        fullName: firstName + ' ' + lastName,
+        email: document.getElementById('regEmail').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        role: role
+    });
+
+    toast.textContent = 'Account created.';
+    setTimeout(() => goToRolePage(role), 800);
 });

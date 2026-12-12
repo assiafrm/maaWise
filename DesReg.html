@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MaaWise - Distributor Registration</title>
+    <link rel="stylesheet" href="desreg.css">
+</head>
+<body>
+    <a href="#" class="topLogo">
+        <img src="Frame.svg" alt="MaaWise logo">
+    </a>
+
+    <main>
+        <h1 class="pageTitle">Enter Your Information</h1>
+
+        <div class="cardWrap">
+            <a href="index.html" class="back" aria-label="Back">
+                <svg width="44" height="24" viewBox="0 0 44 24" fill="none" stroke="currentColor"
+                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M43 12H2M12 2L2 12l10 10"/>
+                </svg>
+            </a>
+
+            <form class="formCard" id="registerForm" novalidate>
+                <div class="field">
+                    <label for="firstName">Distributor Name :</label>
+                    <input type="text" id="firstName" required>
+                    <span class="msg">Name is required.</span>
+                </div>
+                <div class="field">
+                    <label for="regEmail">Your Email :</label>
+                    <input type="email" id="regEmail" required>
+                    <span class="msg">Please enter a valid email.</span>
+                </div>
+                <div class="field">
+                    <label for="regPass">Your Password :</label>
+                    <input type="password" id="regPass" minlength="6" required>
+                    <span class="msg">At least 6 characters.</span>
+                </div>
+                <div class="field">
+                    <label for="city">Your City :</label>
+                    <input type="text" id="city" required>
+                    <span class="msg">City is required.</span>
+                </div>
+                <div class="field">
+                    <label for="municipality">Your Municipality :</label>
+                    <input type="text" id="municipality" required>
+                    <span class="msg">Municipality is required.</span>
+                </div>
+                <div class="field">
+                    <label for="inviteCode">Invite Code :</label>
+                    <input type="text" id="inviteCode" required>
+                    <span class="msg">Invite code is required.</span>
+                </div>
+            </form>
+        </div>
+
+        <div class="actions">
+            <button type="submit" form="registerForm" class="btnMain">Sign In</button>
+        </div>
+        <p class="toast" id="toast"></p>
+    </main>
+
+    <script src="desreg.js"></script>
+</body>
+</html>
