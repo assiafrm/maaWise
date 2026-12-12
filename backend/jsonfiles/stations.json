@@ -1,0 +1,44 @@
+[
+  {
+    "id": "st_001", "name": "STEP de Baraki", "commune": "1614",
+    "lat": 36.69194, "lng": 3.1, "phone": null, "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 147000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_002", "name": "Station d'Épuration de Beni Messous", "commune": "1632",
+    "lat": 36.78311, "lng": 2.89812, "phone": null, "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 50400 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_003", "name": "STEP de Reghaïa", "commune": "1643",
+    "lat": 36.7359, "lng": 3.3402, "phone": null, "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 80000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_004", "name": "STEP de Béni Mered", "commune": "0925",
+    "lat": 36.52389, "lng": 2.86131, "phone": null, "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 51560 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_005", "name": "STEP de Médéa (Oued Lahrech)", "commune": "2601",
+    "lat": 36.2675, "lng": 2.75, "phone": null, "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 26000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_006", "name": "STEP de Sétif", "commune": "1901",
+    "lat": 36.19112, "lng": 5.4150871, "phone": null, "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 66000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  },
+  {
+    "id": "st_007", "name": "STEP d'El Kerma (Oran)", "commune": "3117",
+    "lat": 35.6186807, "lng": -0.578611111, "phone": null, "isActive": true,
+    "supplies": [{ "waterType": "treated_wastewater", "availableM3PerDay": 270000 }],
+    "sectors": ["agriculture", "collectivites", "industrie", "btp", "lavage_auto", "sport_loisirs"]
+  }
+]
