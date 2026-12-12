@@ -1,0 +1,87 @@
+body.report { font-family: 'Inter', Arial, sans-serif; }
+.report .main { padding: 56px 80px 48px; }
+.report .content { max-width: 909px; }
+
+.report .badge { font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; border-radius: 6px; height: 28px; padding: 0 11px; }
+.report .pageHead { gap: 9px; margin-bottom: 26px; }
+.report .pageHead h1 { font-size: 40px; line-height: 48px; letter-spacing: -1.15px; color: var(--ink); }
+.report .pageHead p { font-size: 16px; line-height: 24px; color: #475d72; }
+
+.formCard {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 32px 32px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.formHeading h2 { font-size: 23px; line-height: 30px; font-weight: 600; }
+.formHeading p { font-size: 14px; line-height: 21px; color: #475d72; margin-top: 5px; }
+
+.fields { display: flex; flex-direction: column; gap: 20px; }
+.row { display: flex; gap: 20px; align-items: flex-start; }
+.row > .field, .row > .group { flex: 1; min-width: 0; }
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.group .field { gap: 4px; }
+.field > label, .groupLabel { font-size: 14px; font-weight: 600; line-height: 20px; }
+
+.field input, .field textarea {
+    width: 100%;
+    height: 50px;
+    background: #fff;
+    border: 1px solid #bacbd8;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { height: 106px; padding-top: 13px; resize: vertical; line-height: 20px; }
+.field ::placeholder { color: #536b81; }
+.field input:focus, .field textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 180, 216, .2); }
+.msg { display: none; color: #c0392b; font-size: 13px; }
+.field.error .msg { display: block; }
+.field.error input, .field.error textarea { border-color: #c0392b; }
+
+.labelRow { display: flex; align-items: center; gap: 8px; }
+.optional { font-size: 13px; color: #536b81; }
+.dropZone {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 94px; padding: 0 16px;
+    background: #f3fafd;
+    border: 1px dashed #88adbf;
+    border-radius: 10px;
+    transition: background .2s, border-color .2s;
+}
+.dropZone.dragover { background: #dff4fa; border-color: var(--cyan); }
+.uploadIcon { width: 44px; height: 44px; background: #dff4fa; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex: none; }
+.uploadText { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.uploadText strong { font-size: 14px; font-weight: 600; line-height: 20px; }
+.uploadText span { font-size: 13px; color: #475d72; }
+.chooseBtn { height: 44px; padding: 0 16px; background: #fff; border: 1px solid #88adbf; border-radius: 8px; color: var(--navy); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s; }
+.chooseBtn:hover { background: #eaf6fb; }
+
+.previewList { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.previewList li { position: relative; width: 84px; height: 84px; }
+.previewList img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+.previewList button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: var(--navy); color: #fff; font-size: 14px; line-height: 22px; }
+
+.formActions { display: flex; flex-direction: column; gap: 17px; }
+.formActions hr { border: 0; height: 1px; background: var(--line); }
+.submitRow { display: flex; align-items: center; gap: 16px; }
+.submitRow p { flex: 1; font-size: 13px; color: #475d72; }
+.submitBtn { height: 44px; padding: 0 22px; background: var(--navy); color: #fff; border: 0; border-radius: 8px; font-size: 14px; font-weight: 600; transition: filter .2s, transform .2s; }
+.submitBtn:hover { filter: brightness(1.2); transform: translateY(-1px); }
+.toast { font-size: 15px; color: #1d8a57; min-height: 20px; }
+
+@media (max-width: 1000px) { .report .main { padding: 32px 20px; } }
+@media (max-width: 600px) {
+    .row { flex-direction: column; align-items: stretch; }
+    .dropZone { flex-wrap: wrap; padding: 16px; }
+    .report .pageHead h1 { font-size: 32px; }
+}

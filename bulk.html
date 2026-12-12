@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>MaaWise - Bulk Water Source Finder</title>
+        <link rel="stylesheet" href="bulk.css">
+    </head>
+
+    <body>
+        <div class="page">
+
+            <a href="bulk.html" class="logo">
+                <img src="Frame.svg" alt="logo" class="logoImg">
+                <span class="logoText"><span class="maa">Maa</span><span class="wise">Wise</span></span>
+            </a>
+
+            <header class="pageHead">
+                <h1>Bulk Water Source Finder</h1>
+                <p>Match your operational volume and water quality needs with the nearest authorized distribution station.</p>
+            </header>
+
+            <form class="finder" id="finderForm" novalidate>
+                <h2 class="finderTitle">Find a water source</h2>
+
+                <div class="grid">
+                    <div class="field">
+                        <label for="sector">Activity sector</label>
+                        <select id="sector"></select>
+                    </div>
+                    <div class="field">
+                        <label for="waterType">Water type</label>
+                        <select id="waterType"></select>
+                    </div>
+                    <div class="field">
+                        <label for="usage">For what is it used</label>
+                        <select id="usage"></select>
+                    </div>
+
+                    <div class="field" id="quantityField">
+                        <label for="quantity">Quantity (m³/day)</label>
+                        <div class="qtyWrap">
+                            <input type="number" id="quantity" min="1" step="1" value="150" inputmode="numeric">
+                            <span class="qtyHint" id="qtyHint"></span>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="wilaya">Province (Wilaya)</label>
+                        <select id="wilaya"></select>
+                    </div>
+                    <div class="field">
+                        <label for="commune">Municipality (Commune)</label>
+                        <select id="commune"></select>
+                    </div>
+                </div>
+
+                <p class="formMsg" id="formMsg" role="status"></p>
+
+                <div class="actions">
+                    <button type="button" class="geoBtn" id="geoBtn">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>
+                        <span id="geoLabel">Use my location</span>
+                    </button>
+                    <button type="submit" class="searchBtn">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+                        Search
+                    </button>
+                </div>
+            </form>
+
+            <section class="results" aria-live="polite">
+                <div class="resultsHead">
+                    <h2 id="resultCount"></h2>
+                    <span class="saves" id="saves" hidden></span>
+                    <span class="note">Sample results, sorted by distance</span>
+                </div>
+
+                <div class="tRow tHead">
+                    <span>Station</span>
+                    <span>Distance</span>
+                    <span>Available</span>
+                    <span>Price</span>
+                    <span>Phone</span>
+                    <span class="routeCol">Route</span>
+                </div>
+                <div id="rows"></div>
+            </section>
+        </div>
+
+        <script src="bulk.js"></script>
+    </body>
+</html>

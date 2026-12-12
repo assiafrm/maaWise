@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>MaaWise - Notifications</title>
+        <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="notifications.css">
+    </head>
+
+    <body class="notifications">
+        <div class="layout">
+
+            <aside class="sidebar">
+                <a href="report.html" class="logo">
+                    <img src="Frame.svg" alt="logo" class="logoImg">
+                    <span class="logoText"><span class="maa">Maa</span><span class="wise">Wise</span></span>
+                </a>
+
+                <nav class="menu">
+                    <a href="report.html" class="menuItem">
+                        <span class="iconTile"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+                        Report
+                    </a>
+                    <div class="divider"></div>
+                    <a href="notifications.html" class="menuItem active" aria-current="page">
+                        <span class="iconTile"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.4h13.6a1 1 0 0 0 .9-1.4L18 11.6V8a6 6 0 0 0-6-6zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></svg></span>
+                        Notifications
+                    </a>
+                    <a href="neighborhood.html" class="menuItem">
+                        <span class="iconTile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6z"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5h-4c0-2-.5-3.5-1-5z"/></svg></span>
+                        Neighborhood Reports
+                    </a>
+                    <a href="profile.html" class="menuItem">
+                        <span class="iconTile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 14a8 8 0 0 1-6-2.7C6.2 15.5 9 14.5 12 14.5s5.8 1 6 2.8A8 8 0 0 1 12 20z"/></svg></span>
+                        Profile
+                    </a>
+                </nav>
+
+                <div class="mascot">
+                    <img src="ChatBoot.svg" alt="Water Doctor mascot">
+                    <button type="button" class="doctorBtn" data-doctor>Ask Water Doctor</button>
+                </div>
+            </aside>
+
+            <main class="main">
+                <div class="content">
+                    <header class="pageHead">
+                        <span class="badge">notifications</span>
+                        <h1>Notifications & Outage Alerts</h1>
+                        <p>Stay ahead of scheduled water cuts and track your leak repair progress.</p>
+                    </header>
+
+                    <section class="notifGroup">
+                        <h2 class="sectionTitle">Active Outage & Smart Storage Alerts</h2>
+                        <div id="alertsList"></div>
+                    </section>
+
+                    <section class="notifGroup">
+                        <h2 class="sectionTitle">Leak Reports & Green Impact Updates</h2>
+                        <div id="updatesList"></div>
+                    </section>
+
+                    <div id="tipList"></div>    
+                </div>
+            </main>
+        </div>
+
+        <script src="common.js"></script>
+        <script src="notifications.js"></script>
+    </body>
+</html>

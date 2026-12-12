@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500&family=Inter:wght@400;600;700&family=Marko+One&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap');
+
+:root {
+    --navy: #0b3c73;
+    --title: #0f3d73;
+    --ink: #102a43;
+    --cyan: #00b4d8;
+    --blue: #00a8e8;
+    --mint: #7cd9aa;
+    --green: #25a96e;
+    --soft: #52657a;
+    --body: #4a5e73;
+    --faint: #7a8d9e;
+    --line: #dce8ef;
+    --bg: #f5fafd;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; background: var(--bg); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+.layout { display: flex; min-height: 100vh; }
+.main { flex: 1; min-width: 0; padding: 48px 56px; }
+.content { max-width: 960px; margin: 0 auto; }
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    width: 371px;
+    flex: none;
+    background: rgba(196, 240, 248, .7);
+    border: 3px solid var(--mint);
+    border-left: 0;
+    border-radius: 0 15px 15px 0;
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+}
+.logo { display: flex; align-items: center; height: 59px; }
+.logoImg { width: 66px; height: 59px; object-fit: contain; }
+.logoText { font-family: 'Marko One', Georgia, serif; font-size: 40px; margin-left: 12px; }
+.maa { color: var(--cyan); }
+.wise { color: var(--navy); }
+
+.menu {
+    margin-top: clamp(24px, 8vh, 110px);
+    background: #fcfdff;
+    border: 1px solid #d9e4f0;
+    border-radius: 20px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+.menuItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 10px;
+    border-radius: 12px;
+    font-family: 'Abhaya Libre', Georgia, serif;
+    font-size: 24px;
+    color: #173a61;
+    transition: background .2s;
+}
+.menuItem:hover { background: #eaf1f9; }
+.menuItem.active { height: 52px; background: var(--navy); color: #fff; }
+.iconTile {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: #eaf1f9;
+    color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    flex: none;
+}
+.menuItem.active .iconTile { background: rgba(255, 255, 255, .14); color: #fff; }
+.divider { height: 1px; background: #dde7f2; }
+
+.mascot {
+    margin-top: auto;
+    padding: 24px 0 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(12px, 3vh, 36px);
+}
+.mascot img { width: 276px; height: clamp(80px, 22vh, 200px); object-fit: contain; }
+.doctorBtn {
+    flex: none;
+    height: 62px;
+    width: 198px;
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--mint);
+    border-radius: 25px;
+    font-family: 'Abhaya Libre', Georgia, serif;
+    font-size: 18px;
+    transition: filter .2s, transform .2s;
+}
+.doctorBtn:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+.pageHead { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.pageHead.withAction { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 12px;
+    background: #dff4fa;
+    color: var(--title);
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+.pageHead h1 { font-size: 32px; line-height: 40px; font-weight: 700; color: var(--title); }
+.pageHead p { font-size: 14px; color: var(--soft); }
+
+.sectionTitle { font-size: 15.5px; font-weight: 700; color: var(--title); margin-bottom: 14px; }
+
+.outlineBtn {
+    height: 38px;
+    padding: 0 28px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--title);
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: background .2s;
+}
+.outlineBtn:hover { background: #eaf6fb; }
+
+@media (max-width: 1000px) {
+    .layout { flex-direction: column; }
+    .sidebar { position: static; height: auto; width: 100%; border-left: 3px solid var(--mint); border-radius: 0 0 15px 15px; }
+    .menu { margin-top: 24px; }
+    .mascot img { display: none; }
+    .mascot { padding: 16px 0 0; }
+    .main { padding: 32px 20px; }
+}
