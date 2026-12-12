@@ -8,30 +8,21 @@ const userSchema = new mongoose.Schema({
   },
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   password: { type: String, required: true, select: false },
- 
 
   // citizen
-  firstName:{
+  firstName: {
     type: String,
     required: function () { return this.role === 'citizen'; },
   },
-
-  lastName:{
+  lastName: {
     type: String,
     required: function () { return this.role === 'citizen'; },
   },
-
 
   // bulk_consumer
   companyName: {
     type: String,
     required: function () { return this.role === 'bulk_consumer'; },
-    validate: {
-     validator: function (value) {
-      return this.role === 'bulkCustomer' || value == null;
-     },
-     message: 'companyName is only allowed for bulkCustomer',
-    },
   },
 
   // citizen + bulk_consumer : une seule commune (code "1601")
@@ -49,13 +40,14 @@ const userSchema = new mongoose.Schema({
   // operator : plusieurs communes (codes "1601", "1602", ...)
   communes: {
     type: [String],
-   
-validator: function (v) {
-  if (this.role === 'operator') return v && v.length > 0;
-  return !v || v.length === 0;   // les autres rôles : vide obligatoire
-},
-message: 'communes : au moins une pour un opérateur, aucune pour les autres',
-
+    default: undefined,
+    validate: {
+      validator: function (v) {
+        if (this.role === 'operator') return v && v.length > 0;
+        return !v || v.length === 0;   // les autres rôles : vide obligatoire
+      },
+      message: 'communes : au moins une pour un opérateur, aucune pour les autres',
+    },
   },
 }, { timestamps: true });
 

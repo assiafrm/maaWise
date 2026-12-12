@@ -1,7 +1,7 @@
 const mongoose = require("mongoose")
 
 const searchSchema = new mongoose.Schema({
-  user: { type: ObjectId, ref: 'User', required: true },
+  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
 
   sector: {
     type: String,
@@ -15,18 +15,16 @@ const searchSchema = new mongoose.Schema({
   },
   quantityM3PerDay: { type: Number, required: true, min: 1 },
 
-  commune: { type: String, required: true },   // code "1601"
+  commune: { type: String, required: true },
 
-  // facultatif : absent si l'utilisateur ne partage pas sa position
   gps: { lat: Number, lng: Number },
 
-  // les 4-5 meilleures stations, copiées au moment de la recherche
   results: [{
-    stationId: String,            // id dans stations.json (pas un ObjectId)
+    stationId: String,
     name: String,
     commune: String,
     phone: String,
-    availableM3PerDay: Number,    // volume du type d'eau demandé
+    availableM3PerDay: Number,
     distanceM: Number,
     lat: Number,
     lng: Number,
@@ -36,8 +34,6 @@ const searchSchema = new mongoose.Schema({
 
 searchSchema.index({ user: 1, createdAt: -1 });
 
+const SearchWT = mongoose.model("SearchWT", searchSchema)
 
-
-const SearchWT = mongoose.model("SearchWT",searchSchema)
-
-module.exports = searchSchema
+module.exports = SearchWT
