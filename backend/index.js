@@ -12,6 +12,10 @@ const authRoute = require("./Route/authRoute")
 const reportRoute = require("./Route/reportRoute")
 const announcementRoute = require("./Route/announcementRoute")
 const notificationRoute = require("./Route/notificationRoute")
+const searchRoute = require("./Route/searchRoute")
+
+
+
 
 
 const app = express()
@@ -23,6 +27,7 @@ app.use("/Uploads", express.static(path.join(__dirname, "Uploads")))
 app.use("/api/reports", reportRoute)
 app.use("/api/announcements", announcementRoute)
 app.use("/api/notifications", notificationRoute)
+app.use("/api/searches", searchRoute)
 
 
 app.listen(process.env.Port,()=>{
