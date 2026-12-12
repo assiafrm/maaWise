@@ -1,67 +1,47 @@
-const mongoose = require("mongoose");
 const Notification = require("../Modal/NotificationModal");
 
-class ServiceError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
+const REPORT_TYPES = ["report_confirmed", "report_status"];
 
-const getNotifications = async (user, query = {}) => {
-  const filter = { user: user._id };
-
-  if (query.unread === "true") {
-    filter.isRead = false;
-  }
-
+const getNotifications = async (user) => {
   const [notifications, unreadCount] = await Promise.all([
-    Notification.find(filter)
+    Notification.find({ user: user._id })
       .sort({ createdAt: -1 })
-      .limit(50)
-      .select("_id type report message isRead createdAt"),
+      .populate("announcement", "startAt endAt")
+      .lean(),
     Notification.countDocuments({ user: user._id, isRead: false }),
   ]);
 
-  return { notifications, unreadCount };
+  const items = notifications.map((n) => {
+    const base = {
+      _id: n._id,
+      type: n.type,
+      message: n.message,
+      isRead: n.isRead,
+      createdAt: n.createdAt,
+    };
+
+    // report notifications
+    if (REPORT_TYPES.includes(n.type)) {
+      return { ...base, report: n.report };
+    }
+
+    // announcement notifications (water_cut, tip)
+    const announcement = n.announcement;
+    const item = {
+      ...base,
+      title: n.title,
+      announcement: announcement ? announcement._id : null,
+    };
+
+    if (n.type === "water_cut") {
+      item.startAt = announcement ? announcement.startAt : null;
+      item.endAt = announcement ? announcement.endAt : null;
+    }
+
+    return item;
+  });
+
+  return { notifications: items, unreadCount };
 };
 
-const markAsRead = async (user, id) => {
-  if (!mongoose.isValidObjectId(id)) {
-    throw new ServiceError(400, "Invalid notification ID.");
-  }
-
-  const notification = await Notification.findOne({ _id: id, user: user._id });
-  if (!notification) {
-    throw new ServiceError(404, "Notification not found.");
-  }
-
-  if (!notification.isRead) {
-    notification.isRead = true;
-    await notification.save();
-  }
-
-  return {
-    _id: notification._id,
-    type: notification.type,
-    report: notification.report,
-    message: notification.message,
-    isRead: notification.isRead,
-    createdAt: notification.createdAt,
-  };
-};
-
-const markAllAsRead = async (user) => {
-  const result = await Notification.updateMany(
-    { user: user._id, isRead: false },
-    { $set: { isRead: true } }
-  );
-
-  return result.modifiedCount;
-};
-
-module.exports = {
-  getNotifications,
-  markAsRead,
-  markAllAsRead,
-};
+module.exports = { getNotifications };
