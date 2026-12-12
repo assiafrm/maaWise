@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>MaaWise - Report an issue</title>
+        <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="report.css">
+    </head>
+
+    <body class="report">
+        <div class="layout">
+
+            <aside class="sidebar">
+                <a href="report.html" class="logo">
+                    <img src="Frame.svg" alt="logo" class="logoImg">
+                    <span class="logoText"><span class="maa">Maa</span><span class="wise">Wise</span></span>
+                </a>
+
+                <nav class="menu">
+                    <a href="report.html" class="menuItem active" aria-current="page">
+                        <span class="iconTile"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+                        Report
+                    </a>
+                    <div class="divider"></div>
+                    <a href="notifications.html" class="menuItem">
+                        <span class="iconTile"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a6 6 0 0 0-6 6v3.6L4.3 15a1 1 0 0 0 .9 1.4h13.6a1 1 0 0 0 .9-1.4L18 11.6V8a6 6 0 0 0-6-6zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></svg></span>
+                        Notifications
+                    </a>
+                    <a href="neighborhood.html" class="menuItem">
+                        <span class="iconTile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6z"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 5 2 5 5h-4c0-2-.5-3.5-1-5z"/></svg></span>
+                        Neighborhood Reports
+                    </a>
+                    <a href="profile.html" class="menuItem">
+                        <span class="iconTile"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 14a8 8 0 0 1-6-2.7C6.2 15.5 9 14.5 12 14.5s5.8 1 6 2.8A8 8 0 0 1 12 20z"/></svg></span>
+                        Profile
+                    </a>
+                </nav>
+
+                <div class="mascot">
+                    <img src="ChatBoot.svg" alt="Water Doctor mascot">
+                    <button type="button" class="doctorBtn" data-doctor>Ask Water Doctor</button>
+                </div>
+            </aside>
+
+            <main class="main">
+                <div class="content">
+                    <header class="pageHead">
+                        <span class="badge">Citizen report</span>
+                        <h1>Report a water issue</h1>
+                        <p>Tell us where the problem is and what’s happening so we can help.</p>
+                    </header>
+
+                    <form class="formCard" id="reportForm" novalidate>
+                        <div class="formHeading">
+                            <h2>User information</h2>
+                            <p>Enter your details and describe the issue below.</p>
+                        </div>
+
+                        <div class="fields">
+                            <div class="row">
+                                <div class="field">
+                                    <label for="fullName">Full Name *</label>
+                                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                                    <span class="msg">Please enter your full name.</span>
+                                </div>
+
+                                <div class="group">
+                                    <span class="groupLabel">Address *</span>
+                                    <div class="field">
+                                        <input type="text" id="city" placeholder="Enter your city" aria-label="City" required>
+                                        <span class="msg">Please enter your city.</span>
+                                    </div>
+                                    <div class="field">
+                                        <input type="text" id="municipality" placeholder="Enter your municipality" aria-label="Municipality" required>
+                                        <span class="msg">Please enter your municipality.</span>
+                                    </div>
+                                    <div class="field">
+                                        <input type="text" id="gps" placeholder="Enter GPS link" aria-label="GPS link">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="description">Issue Description *</label>
+                                <textarea id="description" placeholder="Describe what happened, when it started, and what you’re noticing." required></textarea>
+                                <span class="msg">Please describe the issue.</span>
+                            </div>
+
+                            <div class="field">
+                                <div class="labelRow">
+                                    <label for="photoInput">Photo Upload</label>
+                                    <span class="optional">Optional</span>
+                                </div>
+                                <div class="dropZone" id="dropZone">
+                                    <span class="uploadIcon">
+                                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0b3c73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg>
+                                    </span>
+                                    <div class="uploadText">
+                                        <strong>Drag and drop photos here</strong>
+                                        <span>Add one or more photos of the issue.</span>
+                                    </div>
+                                    <button type="button" class="chooseBtn" id="chooseBtn">Choose photos</button>
+                                    <input type="file" id="photoInput" accept="image/*" multiple hidden>
+                                </div>
+                                <ul class="previewList" id="previewList"></ul>
+                            </div>
+                        </div>
+
+                        <div class="formActions">
+                            <hr>
+                            <div class="submitRow">
+                                <p>* Required fields</p>
+                                <button type="submit" class="submitBtn">Submit report</button>
+                            </div>
+                            <p class="toast" id="toast"></p>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+
+        <script src="common.js"></script>
+        <script src="report.js"></script>
+    </body>
+</html>

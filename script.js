@@ -42,14 +42,20 @@ document.querySelectorAll('.choice').forEach(item => {
 
 function validate(form) {
     let ok = true;
+
     form.querySelectorAll('input, select').forEach(input => {
-        const valid = input.checkValidity() && input.value.trim() !== '';
-        input.closest('.field').classList.toggle('error', !valid);
-        if (!valid) ok = false;
+        const field = input.closest('.field');
+
+        if (input.value.trim() === '' || !input.checkValidity()) {
+            field.classList.add('error');
+            ok = false;
+        } else {
+            field.classList.remove('error');
+        }
     });
+
     return ok;
 }
-
 
 document.querySelectorAll('form input, form select').forEach(input => {
     input.addEventListener('input', () => input.closest('.field').classList.remove('error'));

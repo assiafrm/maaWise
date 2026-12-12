@@ -12,9 +12,9 @@
             <ul>
                 <li><a href="#home"><img src="Frame.svg" alt="logo" class="navLogo"></a></li>
                 <li><a href="#home"> Home </a></li>
-                <li> <a href="#join"> Join </a></li>
                 <li> <a href="#about"> About </a></li>
-                <li><button class="joinUs" id="#joinUsBtn">Join us</button></li>
+                <li> <a href="#footer"> Contact </a></li>
+                <li><button class="joinUs" id="joinUsBtn">Join us</button></li>
             </ul>
         </nav>
 
@@ -23,15 +23,6 @@
                 <img src="bigLogo.svg" alt="MaaWise logo" class="bigLogo">
                 <h1>Save the drop. Track our city’s water impact</h1>
                 <p>A smart bridge between your neighborhood and SEAAL for faster pipe repairs, planned storage, and zero-waste habits.</p>
-                <button class="buttonJoin" id="joinUsBtn"> Join MaaWise </button>
-            </section>
-
-            <section class="join" id="join">
-                <h1> Join As: </h1>
-                <ul>
-                    <li class="choice" data-target="register"><span class="dot"></span> Citizen </li>
-                    <li class="choice" data-target="bulk"><span class="dot"></span> Bulk Water Consumer</li>
-                </ul>
             </section>
 
             <section class="about" id="about">
@@ -43,9 +34,18 @@
                     <p><strong>Bulk Water Consumers</strong> (farmers, businesses, Factories..) find the nearest treatment plant with enough treated water for their use, so drinking water is saved for drinking</p>
                 </div>
                 <div class="photo">
-                    <img src="Group.svg" alt="logo">
+                    <img src="Algeria.svg" alt="logo">
                 </div>
             </section>
+
+            <section class="join" id="join">
+                <h1> Join As: </h1>
+                <div>
+                    <button class="joinUs" id="joinUsBtn">Sign In</button>
+                    <button class="joinUs" id="joinUsBtn">Log In</button>
+                </div>
+            </section>
+            
         </div>
 
         <section class="page" id="login">
@@ -69,7 +69,7 @@
 
         <section class="page" id="register">
             <h1 class="pageTitle">Enter Your Information</h1>
-            <form class="formPlain" id="registerForm" novalidate>
+            <form class="formCard" id="registerForm" novalidate>
                 <div class="field">
                     <label for="firstName">Your First Name :</label>
                     <input type="text" id="firstName" required>
@@ -91,12 +91,29 @@
                     <span class="msg">At least 6 characters.</span>
                 </div>
                 <div class="field">
+                    <label for="city">  Your City: :</label>
+                    <input type="text" id="city" required>
+                    <span class="msg">City is required.</span>
+                </div>
+                <div class="field">
+                    <label for="municipality"> Your municipality: :</label>
+                    <input type="text" id="municipality" required>
+                    <span class="msg">municipality is required.</span>
+                </div>
+                <div class="field">
                     <label for="address">Your Address :</label>
                     <input type="text" id="address" required>
                     <span class="msg">Address is required.</span>
                 </div>
+                <div class="field">
+                    <label for="choice"> Your role :</label>
+                    <select id="choice" required>
+                        <option>Citizen</option>
+                        <option>Bulk Water Consumer</option>
+                    </select>
+                </div>
             </form>
-            <div class="actions"><button type="submit" form="registerForm" class="btnMain">Creat</button></div>
+            <div class="actions"><button type="submit" form="registerForm" class="btnMain">Create</button></div>
             <p class="switch">Already registered? <a href="#login">Log in</a></p>
             <p class="toast" id="registerToast"></p>
         </section>
@@ -136,6 +153,20 @@
             <p class="toast" id="bulkToast"></p>
         </section>
 
+        <section class="citizen" id="citizen">
+            
+        </section>
+
         <script src="script.js"></script>
     </body>
+    <footer class="footer" id="footer">
+        <div class="foot">
+            <p> Phone number : 0558024955</p>
+            <p clas="footerContact">contact@maawise.com</p>
+            <p class="copyRights">© 2026 MaaWise. All rights reserved</p>
+        </div>
+        <div>
+            <img src="Frame.svg" width="150px">
+        </div>
+    </footer>
 </html>

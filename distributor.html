@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>MaaWise - Water Distributor Dashboard</title>
+        <link rel="stylesheet" href="distributor.css">
+    </head>
+
+    <body>
+        <div class="page">
+            <section class="leftCol">
+                <div class="glow g1"></div>
+                <div class="glow g2"></div>
+
+                <div class="topBar">
+                    <a href="distributor.html" class="logo">
+                        <img src="Group.svg" alt="logo" class="logoImg">
+                        <span class="logoText"><span class="maa">Maa</span><span class="wise">Wise</span></span>
+                    </a>
+
+                    <div class="operator" id="operator">
+                        <button type="button" class="operatorBtn" id="operatorBtn" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="opLabel">ACTIVE OPERATOR</span>
+                            <span class="opValue">
+                                <span class="opDot"></span>
+                                <span id="operatorName">Regional Water Operator</span>
+                                <svg class="chev" viewBox="0 0 12 7" width="12" height="7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l5 5 5-5"/></svg>
+                            </span>
+                        </button>
+                        <ul class="operatorMenu" id="operatorMenu" role="listbox" hidden></ul>
+                    </div>
+                </div>
+
+                <header class="pageHead">
+                    <span class="badge">Operator Control Center</span>
+                    <h1>Water Distributor Dashboard</h1>
+                    <p>Prioritize high-waste issues, update repair statuses, and broadcast outage warnings or saving tips.</p>
+                </header>
+
+                <h2 class="reportsTitle">Citizen Reports</h2>
+
+                <div class="tableCard">
+                    <div class="tRow tHead">
+                        <span></span>
+                        <span>CURRENT STATUS</span>
+                        <span>UPDATE ACTION</span>
+                    </div>
+                    <div id="reportRows"></div>
+                </div>
+            </section>
+
+            <aside class="panel">
+                <form id="announceForm" novalidate>
+                    <span class="badge small">CITIZEN BROADCAST</span>
+                    <h2 class="panelTitle">New Announcement</h2>
+                    <p class="panelSub">Send scheduled water cut alerts or conservation advice.</p>
+                    <div class="group">
+                        <span class="label">Type :</span>
+                        <div class="typeRow">
+                            <button type="button" class="typeBtn active" data-type="cut" aria-pressed="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3.5 4.5-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-2.5-6.5-6-11z"/><path d="M4 4l16 16"/></svg>
+                                Water Cut
+                            </button>
+                            <button type="button" class="typeBtn" data-type="tip" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>
+                                Tip &amp; Advice
+                            </button>
+                        </div>
+                    </div>
+                    <div class="group field">
+                        <label class="label" for="title">Title :</label>
+                        <input type="text" id="title" value="Scheduled water cut tomorrow" required>
+                        <span class="msg">Please enter a title.</span>
+                    </div>
+                    <div class="group field">
+                        <label class="label" for="message">Message :</label>
+                        <textarea id="message" required>Maintenance work on the main water pipeline.
+                            Please store sufficient water reserves in advance
+                            and close secondary taps to prevent overflow.</textarea>
+                        <span class="msg">Please write a message.</span>
+                    </div>
+
+                    <div class="group" id="dateGroup">
+                        <div class="dateRow" id="dateRow">
+                            <div class="field">
+                                <label class="label" for="start">Start :</label>
+                                <input type="datetime-local" id="start" value="2026-12-12T08:00">
+                                <span class="msg" id="startMsg">Choose a start date.</span>
+                            </div>
+                            <div class="field">
+                                <label class="label" for="end">End :</label>
+                                <input type="datetime-local" id="end" value="2026-12-12T18:00">
+                                <span class="msg" id="endMsg">End must be after start.</span>
+                            </div>
+                        </div>
+                        <p class="hint">Dates are visible only for the "Water Cut" announcement type.</p>
+                    </div>
+                    <div class="group field" id="communeGroup">
+                        <span class="label">Affected Municipalities <span class="muted">(communes)</span></span>
+                        <div class="communeBox">
+                            <p class="hint">Only municipalities managed by this operator</p>
+                            <label class="checkRow">
+                                <input type="checkbox" id="entireRegion">
+                                <span>Entire Service Province / Region</span>
+                            </label>
+                            <div class="chips" id="chips"></div>
+                        </div>
+                        <span class="msg">Select at least one municipality.</span>
+                    </div>
+
+                    <div class="panelFooter">
+                        <hr>
+                        <p class="toast" id="toast" role="status"></p>
+                        <div class="btnRow">
+                            <button type="button" class="cancelBtn" id="cancelBtn">Cancel</button>
+                            <button type="submit" class="publishBtn">Publish</button>
+                        </div>
+                    </div>
+                </form>
+            </aside>
+        </div>
+
+        <script src="distributor.js"></script>
+    </body>
+</html>

@@ -1,0 +1,75 @@
+.notifGroup { margin-bottom: 26px; }
+
+.notif {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+.notif.alert {
+    border: 1.5px solid #8fdcf0;
+    box-shadow: 0 6px 24px rgba(0, 180, 216, .12);
+    padding-left: 42px;
+}
+.notif.alert::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 16px;
+    background: #f59e0b;
+}
+
+.nIcon {
+    width: 76px; height: 76px;
+    flex: none;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+}
+.nIcon.orange { background: #fff7e0; border: 1px solid #fde4a3; }
+.nIcon.blue   { background: #e0f4fb; }
+.nIcon.green  { background: #e4f7ec; }
+.nIcon.navy   { background: #e8eef9; }
+.plusBadge {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+}
+
+.nBody { flex: 1; min-width: 0; }
+.nMeta { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+.tag { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+.tag.orange { background: #fde9b8; color: #b45309; }
+.tag.blue   { background: #dff2fa; color: #0077a8; }
+.tag.green  { background: #d8f5e4; color: #1e8259; }
+.tag.navy   { background: #e3ebf6; color: var(--title); }
+.time { font-size: 11.5px; color: var(--faint); }
+.nTitle { font-size: 15.5px; font-weight: 700; color: var(--title); line-height: 1.35; }
+.nText { font-size: 13px; color: var(--body); margin-top: 4px; line-height: 1.4; }
+
+.tip { margin-top: 40px; }
+.tipBtn {
+    flex: none;
+    height: 34px;
+    padding: 0 19px;
+    background: #eaf0f8;
+    border: 0;
+    border-radius: 10px;
+    color: var(--title);
+    font-size: 12px;
+    font-weight: 700;
+    transition: background .2s;
+}
+.tipBtn:hover { background: #dbe6f4; }
+
+@media (max-width: 700px) {
+    .notif { flex-wrap: wrap; padding: 18px; }
+    .notif.alert { padding-left: 34px; }
+    .nIcon { width: 60px; height: 60px; }
+}
