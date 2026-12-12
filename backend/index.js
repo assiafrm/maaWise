@@ -24,6 +24,7 @@ connectDB()
 
 app.use("/api/auth", authRoute)
 app.use("/Uploads", express.static(path.join(__dirname, "Uploads")))
+
 app.use("/api/reports", reportRoute)
 app.use("/api/announcements", announcementRoute)
 app.use("/api/notifications", notificationRoute)
